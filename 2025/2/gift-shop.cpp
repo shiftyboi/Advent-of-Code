@@ -36,14 +36,15 @@ class FactorFinder {
 class Solution {
     public:
 
-        Solution(FactorFinder f, std::vector<std::array<int, 2>> r) {
-            factorFinder = f;
-            ranges = r;
+        Solution(FactorFinder f, std::vector<std::vector<long long>> r) {
+            FactorFinder factorFinder = f;
+            std::vector<std::vector<long long>> ranges = r;
         }
 
         int part2() {
             int repeatSum = 0;
-            return 0;
+
+
 
         }
 
@@ -58,5 +59,10 @@ int main(int argc, char *argv[]){
     std::ifstream inputFile(argv[1]);
     std::getline(inputFile, fileLine);
     std::vector<std::vector<long long>> ranges = cleanData(fileLine);
-    std::cout << "Done";
+
+    FactorFinder ff;
+    Solution solution(ff, ranges);
+
+    int result = solution.part2();
+    std::cout << result;
     }
