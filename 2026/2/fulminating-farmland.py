@@ -20,7 +20,7 @@ def best_order(current): # This is horrid frankly
     return best_order
 
 def part1(waypoints):
-    current = "r"
+    current = ORDER[0]
     total = 0
     for char in waypoints:
         total += jumps_to(current, char)
@@ -34,7 +34,7 @@ def part2(waypoints):
     for char in waypoints:
         waypoint_sums[char] += 1
 
-    current = "r"
+    current = ORDER[0]
     total = 0
     while not all(value[1] == 0 for value in waypoint_sums.items()): # While there are still items in the dict to use
         use_order = best_order(current)
