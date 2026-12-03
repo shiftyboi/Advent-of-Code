@@ -1,7 +1,7 @@
 import sys
 
 with open(sys.argv[1]) as f:
-    map = [list(line.strip()) for line in f] # Convert to 2d array in form map[row][column]
+    map = [list(line.strip()) for line in f] # Convert to 2d array in form map[y][x]
 
 def part1(map):
     squares = 0
@@ -22,4 +22,38 @@ def part1(map):
 
     return squares
 
+def part2(map):
+    squares = 0
+    trees = []
+    for row in range(len(map)):
+        for col in range(len(map[row])):
+            if map[row][col] == "#":
+                trees.append((row,col))
+
+    for tree in trees:
+
+        for corner in trees:
+            if tree != corner: # Mustn't be the same tree
+
+                offset = corner[0] - tree[0], corner[1] - tree[1]
+
+                offsetT = offset[1], -offset[0]
+
+                third = corner[0] + offsetT[0], corner[1] + offsetT[1]
+
+                fourth = tree[0] + offsetT[0], tree[1] + offsetT[1]
+
+                if third in trees and fourth in trees:
+                    squares += 1
+
+    return squares / 4 # Conveniently this overcounts by exactly four times
+
 print(part1(map))
+print(part2(map))
+
+# I completed this problem about an hour before midnight
+#
+# Big shoutout to @acquitelol for telling me I was processing the data stupidly
+# and to not do it like that
+#
+# Dear whoever wrote this problem, Sleep with one eye open.
