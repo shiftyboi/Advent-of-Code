@@ -7,7 +7,7 @@ def part1(map):
     squares = 0
     col_width = len(map)
     row_width = len(map[0]) # Assuming all columns are the same width
-    # To prevent double counting I will check each square only from the top left corner downwards
+    # To prevent double counting I will check each square only from the top left second downwards
     for row in range(col_width):
         for col in range(row_width):
 
@@ -30,23 +30,24 @@ def part2(map):
             if map[row][col] == "#":
                 trees.append((row,col))
 
-    for tree in trees:
+    for first in trees:
 
-        for corner in trees:
-            if tree != corner: # Mustn't be the same tree
+        for second in trees:
+            if first != second: # Mustn't be the same first
+                if first[0] >= second[0] or first[1] > second[1]: continue # Only count squares via the down-right second to stop overcounting
 
-                offset = corner[0] - tree[0], corner[1] - tree[1]
+                offset = second[0] - first[0], second[1] - first[1]
 
                 offsetT = offset[1], -offset[0]
 
-                third = corner[0] + offsetT[0], corner[1] + offsetT[1]
+                third = second[0] + offsetT[0], second[1] + offsetT[1]
 
-                fourth = tree[0] + offsetT[0], tree[1] + offsetT[1]
+                fourth = first[0] + offsetT[0], first[1] + offsetT[1]
 
                 if third in trees and fourth in trees:
                     squares += 1
 
-    return squares / 4 # Conveniently this overcounts by exactly four times
+    return squares
 
 print(part1(map))
 print(part2(map))
