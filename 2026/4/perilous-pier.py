@@ -14,10 +14,8 @@ def part1(barcodes):
             valid = True
 
             for i in range(length):
-                letter_set = {"?"} # Maximum length to be valid is 2, a character and a ?
-                for j in range(len(substrings)):
-                    letter_set.add(substrings[j][i])
-                if len(letter_set) > 2:
+                letter_set = {"?"}.union({str(substrings[j][i]) for j in range(len(substrings))})
+                if len(letter_set) > 2: # Maximum length to be valid is 2, a character and a ?
                     valid = False
                     break
 
