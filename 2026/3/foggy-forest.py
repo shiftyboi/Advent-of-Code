@@ -24,11 +24,11 @@ def part1(map):
 
 def part2(map):
     squares = 0
-    trees = []
+    trees = set()
     for row in range(len(map)):
         for col in range(len(map[row])):
             if map[row][col] == "#":
-                trees.append((row,col))
+                trees.add((row,col))
 
     for first in trees:
 
