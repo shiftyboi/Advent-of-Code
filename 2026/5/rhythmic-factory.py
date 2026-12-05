@@ -34,8 +34,24 @@ def part1(buttons):
 
     return sum(found)
 
+
+def part2(buttons : list[str]) -> int:
+    queue = [0]
+    found = set()
+
+    while len(queue) != 0:
+        number = queue.pop(-1)
+        for button in buttons:
+            new_number = process_button(number, button)
+            if new_number not in found and len(str(new_number)) <= 4:
+                found.add(new_number)
+                queue.append(new_number)
+
+    return sum(found)
+
 with open(sys.argv[1]) as f:
     buttons = [button[1:-1] for button in f.read().strip().split(" ")]
     buttons.append("nil") # Add a nil operation to allow paths shorter than 3 operations
 
 print(part1(buttons))
+print(part2(buttons))
